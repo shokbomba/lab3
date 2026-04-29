@@ -1,0 +1,12 @@
+@model Film
+
+<h2>Edit Film</h2>
+
+<form method="post">
+    <input type="hidden" name="Id" value="@Model.Id" />
+
+    <input name="Ime" value="@Model.Ime" />
+    <input name="Zanr" value="@Model.Zanr" />
+
+    <button type="submit">Save</button>
+</form>

@@ -1,0 +1,28 @@
+@model List<Film>
+
+<h2>Films</h2>
+
+<table border="1">
+    <tr>
+        <th>Ime</th>
+        <th>Zanr</th>
+        <th>Akcii</th>
+    </tr>
+
+    @foreach (var f in Model)
+    {
+        <tr>
+            <td>@f.Ime</td>
+            <td>@f.Zanr</td>
+            <td>
+                <a href="/Film/Edit?id=@f.Id">Edit</a>
+
+                <form action="/Film/Delete?id=@f.Id" method="post" style="display:inline;">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+    }
+</table>
+
+<a href="/Film/Create">Add New</a>
